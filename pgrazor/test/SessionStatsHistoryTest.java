@@ -81,7 +81,7 @@ public final class SessionStatsHistoryTest {
         near(14400, full.get(SessionStatsHistory.XP), "full day XP");
         near(14400, full.get(SessionStatsHistory.DUST), "full day stardust");
         check(full.coveredMs == SessionStatsHistory.DAY_MS, "day fully covered");
-        check(d.size() <= 25 * 12 + 2, "pruned to about 25 hours: " + d.size());
+        check(d.size() <= 7 * 24 * 12 + 12 + 2, "kept within 7-day retention: " + d.size());
         d.load("garbage|12:1;2|" + saved.substring(0, 20), T0);
         check(d.change(SessionStatsHistory.HOUR_MS) == null, "malformed storage is ignored");
         System.out.println("SessionStatsHistory: " + checks + " checks passed");
